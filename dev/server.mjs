@@ -27,7 +27,7 @@ const deps = {
   verify, lobby, accounts, admins: String(process.env.ADMIN_EMAILS || 'ace@example.com').toLowerCase().split(','),
   createTable: async b => { const code = newCode(), room = newRoom(code); tables.set(code, room); await room.init(Object.assign({}, b, { code })); return code }
 };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.css': 'text/css' };
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), p = url.pathname;

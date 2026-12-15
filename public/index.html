@@ -8,6 +8,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Degen Pig</title>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- installable web app: name, icons and colours for "Add to Home screen" -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Degen Pig">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- link previews in texts, chats and social posts -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Degen Pig">
@@ -4631,6 +4637,10 @@ try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claud
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
 else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 })();
+</script>
+<script>
+/* offline copy + installable app (see /sw.js) */
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 </script>
 
 </body>
